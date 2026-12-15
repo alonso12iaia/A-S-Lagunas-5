@@ -1,0 +1,767 @@
+
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth overflow-x-hidden">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A&amp;S Lagunas | Arriendo de Camionetas KYC</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Responsive layout rules preventing horizontal overflow and preserving crisp Inter typography */
+    html, body {
+      font-family: 'Inter', sans-serif;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased overflow-x-hidden selection:bg-blue-700 selection:text-white">
+
+  <!-- Top Header: Unclipped A&S LAGUNAS branding + Admin access -->
+  <header class="sticky top-0 z-40 w-full bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-4 py-3 sm:py-3.5 flex items-center justify-between gap-2 sm:gap-3">
+      <a href="#" class="flex items-center gap-2 sm:gap-3 min-w-0 shrink-0 group">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-blue-700 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-700/20 group-hover:bg-blue-800 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 17h8M6 17H4a1 1 0 01-1-1V8a1 1 0 011-1h10v10m4 0h1a1 1 0 001-1v-4.586a1 1 0 00-.293-.707l-2.414-2.414A1 1 0 0016.586 8H14v9" />
+            <circle cx="7" cy="17" r="2" fill="currentColor" />
+            <circle cx="17" cy="17" r="2" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="leading-tight shrink-0">
+          <span class="block text-lg sm:text-2xl md:text-[28px] font-black tracking-tight leading-tight whitespace-nowrap shrink-0">
+            <span class="text-[#1d4ed8]">A&amp;S</span> <span class="text-[#0f172a]">LAGUNAS</span>
+          </span>
+          <span class="hidden sm:block text-xs font-medium text-slate-500 whitespace-nowrap">
+            Arriendo de Camionetas KYC
+          </span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        <nav class="hidden lg:flex items-center gap-5 text-sm font-semibold text-slate-600">
+          <a href="#flota" class="hover:text-blue-700 transition whitespace-nowrap">Flota KYC</a>
+          <a href="#cotizador" class="hover:text-blue-700 transition whitespace-nowrap">Cotizador</a>
+          <a href="#localidades" class="hover:text-blue-700 transition whitespace-nowrap">42 Localidades</a>
+          <a href="#contacto" class="hover:text-blue-700 transition whitespace-nowrap">Contacto</a>
+        </nav>
+
+        <span id="syncStatusPill" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200 whitespace-nowrap shrink-0">
+          <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <span>Sincronizando</span>
+        </span>
+
+        <button
+          type="button"
+          id="openAdminBtn"
+          class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition flex items-center gap-1.5 whitespace-nowrap shrink-0"
+        >
+          <svg class="w-4 h-4 text-slate-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>Admin</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="w-full">
+    <!-- 4 KYC Fleet Cards (no individual calendars inside cards; direct selection to quote section) -->
+    <section id="flota" class="max-w-6xl mx-auto px-4 py-10 sm:py-14">
+      <div class="mb-7">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Nuestra Flota KYC</span>
+        <h1 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">Camionetas Disponibles para Arriendo</h1>
+        <p class="text-sm sm:text-base text-slate-600 mt-1">
+          Elige la unidad que necesitas y presiona <strong>Seleccionar camioneta</strong> para ver su calendario de disponibilidad y cotizar.
+        </p>
+      </div>
+
+      <div id="fleetCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </section>
+
+    <!-- Booking / Quote Section + Interactive Monthly Availability Calendar -->
+    <section id="cotizador" class="bg-white border-y border-slate-200 py-10 sm:py-14">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="mb-7">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Calendario y Cotización en Línea</span>
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">Cotiza y Revisa Disponibilidad</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1">
+            Tarifa según destino y días de arriendo (desde <strong>$50.000/día</strong> en Santiago). Garantía reembolsable aparte de <strong>$100.000</strong>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+          <!-- Client Inputs + Interactive Calendar (7 columns) -->
+          <div class="lg:col-span-7 bg-slate-50 rounded-3xl border border-slate-200 p-5 sm:p-6 space-y-5">
+            <div>
+              <label for="quoteUnitSelect" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                1. Camioneta Seleccionada
+              </label>
+              <select
+                id="quoteUnitSelect"
+                class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              ></select>
+            </div>
+
+            <!-- Interactive Monthly Calendar inside Booking Section -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span class="block text-[11px] font-extrabold uppercase tracking-wider text-blue-700">Disponibilidad del Vehículo</span>
+                  <h3 id="quoteCalendarUnitTitle" class="text-sm font-black text-slate-900">Unidad #1 — KYC X5 Cabina Simple</h3>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    id="quotePrevMonthBtn"
+                    aria-label="Mes anterior"
+                    class="w-8 h-8 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center transition"
+                  >
+                    &lsaquo;
+                  </button>
+                  <span id="quoteCalendarMonthLabel" class="min-w-[116px] text-center text-xs sm:text-sm font-extrabold text-slate-800 capitalize"></span>
+                  <button
+                    type="button"
+                    id="quoteNextMonthBtn"
+                    aria-label="Mes siguiente"
+                    class="w-8 h-8 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-sm flex items-center justify-center transition"
+                  >
+                    &rsaquo;
+                  </button>
+                </div>
+              </div>
+
+              <p id="quoteCalendarHint" class="text-xs text-slate-500">
+                Toca un día disponible para fijar la fecha de inicio y luego toca otra fecha para seleccionar tu rango.
+              </p>
+
+              <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-400 pb-1">
+                <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+              </div>
+              <div id="quoteCalendarGrid" class="grid grid-cols-7 gap-1"></div>
+
+              <div class="flex flex-wrap items-center gap-3 pt-1 text-[11px] font-semibold text-slate-600 border-t border-slate-100">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded bg-emerald-50 border border-emerald-300 inline-block"></span>Disponible
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded bg-blue-700 inline-block"></span>Seleccionado
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="w-3 h-3 rounded bg-rose-100 border border-rose-300 inline-block"></span>Ocupado
+                </span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="quoteStartDate" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  2. Fecha de Inicio
+                </label>
+                <input
+                  type="date"
+                  id="quoteStartDate"
+                  class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                />
+              </div>
+              <div>
+                <label for="quoteEndDate" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  3. Fecha de Término
+                </label>
+                <input
+                  type="date"
+                  id="quoteEndDate"
+                  class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="quoteLocalitySelect" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                4. Localidad / Destino (42 localidades por zona)
+              </label>
+              <select
+                id="quoteLocalitySelect"
+                class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              ></select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="quoteClientName" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  5. Nombre o Empresa
+                </label>
+                <input
+                  type="text"
+                  id="quoteClientName"
+                  placeholder="Ej: Juan Pérez"
+                  class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                />
+              </div>
+              <div>
+                <label for="quoteClientPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-700 mb-2">
+                  6. Teléfono / WhatsApp
+                </label>
+                <input
+                  type="tel"
+                  id="quoteClientPhone"
+                  placeholder="Ej: +56 9 8765 4321"
+                  class="w-full rounded-2xl border border-slate-300 bg-white px-4 py-3 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                />
+              </div>
+            </div>
+
+            <div id="availabilityStatusBox" class="rounded-2xl p-4 text-xs sm:text-sm font-semibold border">
+              Verificando disponibilidad...
+            </div>
+          </div>
+
+          <!-- Rate Summary & WhatsApp Action (5 columns) -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border-2 border-blue-700/15 p-5 sm:p-6 shadow-lg space-y-5">
+            <div class="border-b border-slate-100 pb-4">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Resumen de Cotización</span>
+              <h3 id="summaryUnitTitle" class="text-lg font-black text-slate-900 mt-1">Unidad #1 — KYC X5 Cabina Simple</h3>
+              <p id="summaryUnitSpecs" class="text-xs text-slate-500 mt-0.5">Carga: 1.500 kg • Carrocería plana sin rejilla</p>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="flex items-center justify-between text-slate-600">
+                <span class="truncate pr-2">Destino (<span id="summaryLocalityLabel">Santiago (Zona Centro)</span>)</span>
+                <span id="summaryDailyRateLabel" class="font-bold text-slate-900 shrink-0">$50.000 diarios</span>
+              </div>
+              <div class="flex items-center justify-between text-slate-600">
+                <span>Tarifa diaria &times; <strong id="summaryDays">1</strong> día</span>
+                <span id="summaryBaseCost" class="font-bold text-slate-900">$50.000</span>
+              </div>
+              <div class="pt-3 border-t border-slate-200 flex items-center justify-between">
+                <span class="font-extrabold text-slate-900 text-base">Total Estimado Arriendo</span>
+                <span id="summaryEstimatedTotal" class="font-black text-2xl text-blue-700">$50.000</span>
+              </div>
+            </div>
+
+            <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-xs text-amber-900 space-y-1">
+              <div class="flex items-center justify-between font-extrabold">
+                <span>Garantía reembolsable (aparte):</span>
+                <span>$100.000 CLP</span>
+              </div>
+              <p class="text-amber-800 leading-relaxed">
+                Se paga al retiro y se devuelve al devolver el vehículo sin daños ni multas. No se suma al valor del arriendo.
+              </p>
+            </div>
+
+            <button
+              type="button"
+              id="reserveWhatsappBtn"
+              class="w-full py-4 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-extrabold text-sm sm:text-base shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2.5 text-center"
+            >
+              <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
+                <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 005.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.9 7c0 5.45-4.44 9.89-9.88 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+              </svg>
+              <span>Cotizar / Reservar por WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- All 42 Localities Visible at Once in a Compact Multi-Column Grid -->
+    <section id="localidades" class="max-w-6xl mx-auto px-4 py-10 sm:py-14">
+      <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Tarifario Completo a la Vista</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-slate-900 mt-1">Las 42 Localidades</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+              Tarifa diaria por zona y localidad ($50.000 a $150.000 diarios). Todos los destinos visibles a la vez sin scroll horizontal. Toca cualquiera para cotizar.
+            </p>
+          </div>
+          <div class="w-full sm:w-64">
+            <label for="localitySearchInput" class="sr-only">Filtrar localidad o zona</label>
+            <input
+              type="text"
+              id="localitySearchInput"
+              placeholder="Filtrar localidad o zona..."
+              class="w-full rounded-2xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-xs sm:text-sm text-slate-800 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600"
+            />
+          </div>
+        </div>
+
+        <!-- Compact multi-column grid displaying all 42 localities simultaneously -->
+        <div id="localitiesAllGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Direct Contact Banner -->
+    <section id="contacto" class="max-w-6xl mx-auto px-4 pb-12 sm:pb-16">
+      <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-blue-400">A&amp;S Lagunas</span>
+          <h2 class="text-xl sm:text-2xl font-black">Contacto Directo por WhatsApp</h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Atención directa al <strong class="text-white">+56 9 9434 8569</strong>. Requisitos: licencia clase B vigente, cédula de identidad y garantía reembolsable de $100.000 CLP.
+          </p>
+        </div>
+        <a
+          href="https://wa.me/56994348569?text=Hola%20A%26S%20Lagunas%2C%20quisiera%20cotizar%20el%20arriendo%20de%20una%20camioneta%20KYC."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full lg:w-auto px-6 py-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-sm sm:text-base transition flex items-center justify-center gap-2.5 shrink-0"
+        >
+          <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
+    
+          </svg>
+          <span>WhatsApp +56 9 9434 8569</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-7">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-slate-600">
+      <div class="text-center sm:text-left">
+        <span class="font-black text-slate-900">A&amp;S LAGUNAS</span> &mdash; Arriendo de Camionetas KYC
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a
+          href="https://wa.me/56994348569"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-emerald-700 hover:underline"
+        >
+          +56 9 9434 8569
+        </a>
+        <span class="text-slate-300">|</span>
+        <button type="button" id="openAdminFooterBtn" class="font-semibold text-slate-600 hover:text-blue-700 underline underline-offset-4">
+          Admin
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Admin PIN Modal (PIN: 070484) -->
+  <div id="adminPinModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl border border-slate-200 max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-lg font-black text-slate-900">Acceso Administrador</h3>
+        <button type="button" id="closePinModalBtn" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-800 hover:bg-slate-100">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="text-xs text-slate-600">Ingresa tu clave de administrador para bloquear o liberar fechas de las unidades.</p>
+      <form id="adminPinForm" class="space-y-3">
+        <div>
+          <label for="adminPinInput" class="block text-xs font-bold text-slate-700 mb-1">PIN de Seguridad</label>
+          <input
+            type="password"
+            id="adminPinInput"
+            inputmode="numeric"
+            placeholder="••••••"
+            class="w-full rounded-2xl border border-slate-300 px-4 py-3 text-center text-lg font-black tracking-widest focus:outline-none focus:ring-2 focus:ring-blue-600"
+            required
+          />
+        </div>
+        <p id="adminPinError" class="hidden text-xs font-bold text-rose-600">PIN incorrecto. Verifica e intenta de nuevo.</p>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm transition">
+          Entrar a Admin
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Panel Modal (Interactive Calendar + Range Management + Firestore Live Sync) -->
+  <div id="adminPanelModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl border border-slate-200 max-w-4xl w-full p-5 sm:p-7 shadow-2xl my-auto max-h-[92vh] overflow-y-auto space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-wider text-blue-700">Sincronización en Vivo &bull; Firestore</span>
+          <h3 class="text-xl font-black text-slate-900">Panel Administrador — A&amp;S Lagunas</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="adminCloudBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+            Conectado
+          </span>
+          <button type="button" id="closeAdminPanelBtn" class="p-2 rounded-xl text-slate-500 hover:text-slate-900 hover:bg-slate-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Block / Add Date Range + Interactive Calendar (6 columns) -->
+        <form id="adminAddRangeForm" class="lg:col-span-6 bg-slate-50 rounded-3xl border border-slate-200 p-4 sm:p-5 space-y-4">
+          <h4 class="text-sm font-extrabold text-slate-900">Bloquear / Registrar Rango Ocupado</h4>
+
+          <div>
+            <label for="adminUnitSelect" class="block text-xs font-bold text-slate-700 mb-1">Unidad KYC</label>
+            <select
+              id="adminUnitSelect"
+              class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            ></select>
+          </div>
+
+          <!-- Interactive Monthly Calendar inside Admin Panel -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold text-slate-800">Calendario Admin</span>
+              <div class="flex items-center gap-1">
+                <button
+                  type="button"
+                  id="adminPrevMonthBtn"
+                  aria-label="Mes anterior Admin"
+                  class="w-7 h-7 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center transition"
+                >
+                  &lsaquo;
+                </button>
+                <span id="adminCalendarMonthLabel" class="min-w-[104px] text-center text-xs font-extrabold text-slate-800 capitalize"></span>
+                <button
+                  type="button"
+                  id="adminNextMonthBtn"
+                  aria-label="Mes siguiente Admin"
+                  class="w-7 h-7 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center transition"
+                >
+                  &rsaquo;
+                </button>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400">
+              <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+            </div>
+            <div id="adminCalendarGrid" class="grid grid-cols-7 gap-1"></div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="adminStartInput" class="block text-xs font-bold text-slate-700 mb-1">Fecha Inicio</label>
+              <input
+                type="date"
+                id="adminStartInput"
+                required
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              />
+            </div>
+            <div>
+              <label for="adminEndInput" class="block text-xs font-bold text-slate-700 mb-1">Fecha Término</label>
+              <input
+                type="date"
+                id="adminEndInput"
+                required
+                class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-600"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="adminNoteInput" class="block text-xs font-bold text-slate-700 mb-1">Nota (opcional)</label>
+            <input
+              type="text"
+              id="adminNoteInput"
+              placeholder="Ej: Arriendo cliente o revisión"
+              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-600"
+            />
+          </div>
+
+          <div id="adminRangeFeedback" class="hidden text-xs font-bold rounded-xl p-3"></div>
+
+          <button
+            type="submit"
+            class="w-full py-3 px-4 rounded-2xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-sm transition"
+          >
+            Guardar Rango en Firestore
+          </button>
+        </form>
+
+        <!-- Booked Ranges List for Selected Unit (6 columns) -->
+        <div class="lg:col-span-6 bg-slate-50 rounded-3xl border border-slate-200 p-4 sm:p-5 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-sm font-extrabold text-slate-900">Rangos Ocupados Registrados</h4>
+            <span id="adminRangesCount" class="text-xs font-semibold text-slate-500">0 registros</span>
+          </div>
+          <div id="adminRangesList" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+            <!-- Populated dynamically by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- JSON Backup / Restore -->
+      <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h5 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Respaldo JSON</h5>
+          <p class="text-xs text-slate-500">Exporta o importa las fechas ocupadas en formato JSON.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="exportJsonBtn" class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold transition">
+            Exportar JSON
+          </button>
+          <label class="px-3.5 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-bold transition cursor-pointer">
+            Importar JSON
+            <input type="file" id="importJsonInput" accept=".json" class="hidden" />
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase Modular SDK v11.6.0 + Application Logic -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+    import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. CONSTANTS & FIREBASE FIRESTORE CONFIGURATION ("ays-lagunas")
+    // =========================================================================
+    const ADMIN_PIN = "070484";
+    const DEPOSIT_AMOUNT = 100000;
+    const WHATSAPP_PHONE = "56994348569";
+    const LOCAL_BACKUP_KEY = "ays_lagunas_availability_v1";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyD-DEMO-AYS-LAGUNAS-KEY",
+      authDomain: "ays-lagunas.firebaseapp.com",
+      projectId: "ays-lagunas",
+      storageBucket: "ays-lagunas.appspot.com",
+      messagingSenderId: "104829173650",
+      appId: "1:104829173650:web:98a7b6c5d4e3f2a1b0c9d8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const availabilityDocRef = doc(db, "aysLagunasConfig", "availability");
+
+    // =========================================================================
+    // 2. 4 KYC FLEET UNITS (NO RACK ON UNIDAD #3; WHITE TUBULAR RACK ON #4)
+    // =========================================================================
+    const FLEET = [
+      {
+        id: "unit-1",
+        shortLabel: "UNIDAD #1",
+        title: "Unidad #1 — KYC X5 Cabina Simple",
+        model: "KYC X5 Cabina Simple",
+        capacity: "1.500 kg",
+        rackSpec: "Carrocería plana sin rejilla",
+        cabType: "simple",
+        hasRack: false
+      },
+      {
+        id: "unit-2",
+        shortLabel: "UNIDAD #2",
+        title: "Unidad #2 — KYC X5 Cabina Simple",
+        model: "KYC X5 Cabina Simple",
+        capacity: "1.500 kg",
+        rackSpec: "Carrocería plana sin rejilla",
+        cabType: "simple",
+        hasRack: false
+      },
+      {
+        id: "unit-3",
+        shortLabel: "UNIDAD #3",
+        title: "Unidad #3 — KYC Gran Mamut T3",
+        model: "KYC Gran Mamut T3",
+        capacity: "1.700 kg",
+        rackSpec: "Carrocería plana sin rejilla",
+        cabType: "mamut",
+        hasRack: false
+      },
+      {
+        id: "unit-4",
+        shortLabel: "UNIDAD #4",
+        title: "Unidad #4 — KYC X5 Doble Cabina",
+        model: "KYC X5 Doble Cabina",
+        capacity: "1.500 kg",
+        rackSpec: "Con rejillas tubulares blancas",
+        cabType: "double",
+        hasRack: true
+      }
+    ];
+
+    // =========================================================================
+    // 3. ALL 42 LOCALITIES GROUPED BY ZONE WITH DAILY RATES ($50.000 - $150.000)
+    // =========================================================================
+    const LOCALITIES_42 = [
+      // Zona Centro (10)
+      { name: "Santiago", zone: "Zona Centro", dailyRate: 50000 },
+      { name: "Rancagua", zone: "Zona Centro", dailyRate: 65000 },
+      { name: "San Fernando", zone: "Zona Centro", dailyRate: 65000 },
+      { name: "Santa Cruz", zone: "Zona Centro", dailyRate: 65000 },
+      { name: "Lolol", zone: "Zona Centro", dailyRate: 65000 },
+      { name: "Curicó", zone: "Zona Centro", dailyRate: 70000 },
+      { name: "Talca", zone: "Zona Centro", dailyRate: 70000 },
+      { name: "Constitución", zone: "Zona Centro", dailyRate: 75000 },
+      { name: "Linares", zone: "Zona Centro", dailyRate: 70000 },
+      { name: "Cauquenes", zone: "Zona Centro", dailyRate: 75000 },
+      // Litoral Central (6)
+      { name: "San Antonio", zone: "Litoral Central", dailyRate: 65000 },
+      { name: "Santo Domingo", zone: "Litoral Central", dailyRate: 65000 },
+      { name: "Cartagena", zone: "Litoral Central", dailyRate: 65000 },
+      { name: "El Tabo", zone: "Litoral Central", dailyRate: 65000 },
+      { name: "El Quisco", zone: "Litoral Central", dailyRate: 65000 },
+      { name: "Algarrobo", zone: "Litoral Central", dailyRate: 65000 },
+      // Zona Costa y Norte Chico (10)
+      { name: "Quillota", zone: "Zona Costa y Norte Chico", dailyRate: 65000 },
+      { name: "La Calera", zone: "Zona Costa y Norte Chico", dailyRate: 65000 },
+      { name: "Viña del Mar", zone: "Zona Costa y Norte Chico", dailyRate: 65000 },
+      { name: "Valparaíso", zone: "Zona Costa y Norte Chico", dailyRate: 65000 },
+      { name: "Los Molles", zone: "Zona Costa y Norte Chico", dailyRate: 75000 },
+      { name: "Pichidangui", zone: "Zona Costa y Norte Chico", dailyRate: 75000 },
+      { name: "Los Vilos", zone: "Zona Costa y Norte Chico", dailyRate: 80000 },
+      { name: "Ovalle", zone: "Zona Costa y Norte Chico", dailyRate: 85000 },
+      { name: "La Serena", zone: "Zona Costa y Norte Chico", dailyRate: 85000 },
+      { name: "Coquimbo", zone: "Zona Costa y Norte Chico", dailyRate: 85000 },
+      // Zona Sur (10)
+      { name: "Chillán", zone: "Zona Sur", dailyRate: 70000 },
+      { name: "Concepción", zone: "Zona Sur", dailyRate: 75000 },
+      { name: "Talcahuano", zone: "Zona Sur", dailyRate: 75000 },
+      { name: "Los Ángeles", zone: "Zona Sur", dailyRate: 80000 },
+      { name: "Temuco", zone: "Zona Sur", dailyRate: 85000 },
+      { name: "Villarrica", zone: "Zona Sur", dailyRate: 90000 },
+      { name: "Panguipulli", zone: "Zona Sur", dailyRate: 95000 },
+      { name: "Valdivia", zone: "Zona Sur", dailyRate: 95000 },
+      { name: "Osorno", zone: "Zona Sur", dailyRate: 100000 },
+      { name: "Puerto Montt", zone: "Zona Sur", dailyRate: 110000 },
+      // Zona Norte (6)
+      { name: "Vallenar", zone: "Zona Norte", dailyRate: 95000 },
+      { name: "Copiapó", zone: "Zona Norte", dailyRate: 100000 },
+      { name: "Antofagasta", zone: "Zona Norte", dailyRate: 120000 },
+      { name: "Calama", zone: "Zona Norte", dailyRate: 130000 },
+      { name: "Iquique", zone: "Zona Norte", dailyRate: 140000 },
+      { name: "Arica", zone: "Zona Norte", dailyRate: 150000 }
+    ];
+
+    // =========================================================================
+    // 4. APPLICATION STATE & DATE UTILITIES
+    // =========================================================================
+    const now = new Date();
+    const state = {
+      bookings: [],
+      isAdminUnlocked: false,
+      quoteCalYear: now.getFullYear(),
+      quoteCalMonth: now.getMonth(),
+      quotePickingEnd: false,
+      adminCalYear: now.getFullYear(),
+      adminCalMonth: now.getMonth(),
+      adminPickingEnd: false
+    };
+
+    function formatCLP(value) {
+      return "$" + Number(value || 0).toLocaleString("es-CL");
+    }
+
+    function toISO(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatShortDate(isoStr) {
+      if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return isoStr || "";
+      const [y, m, d] = isoStr.split("-");
+      return `${d}/${m}/${y}`;
+    }
+
+    function countInclusiveDays(startISO, endISO) {
+      if (!startISO || !endISO || endISO < startISO) return 0;
+      const [sy, sm, sd] = startISO.split("-").map(Number);
+      const [ey, em, ed] = endISO.split("-").map(Number);
+      const sUTC = Date.UTC(sy, sm - 1, sd);
+      const eUTC = Date.UTC(ey, em - 1, ed);
+      return Math.round((eUTC - sUTC) / 86400000) + 1;
+    }
+
+    function isDateInRange(dateISO, startISO, endISO) {
+      if (!dateISO || !startISO) return false;
+      const effectiveEnd = endISO && endISO >= startISO ? endISO : startISO;
+      return dateISO >= startISO && dateISO <= effectiveEnd;
+    }
+
+    function getBookingForUnitOnDate(unitId, dateISO) {
+      return (
+        state.bookings.find(
+          (b) => b.unitId === unitId && dateISO >= b.startDate && dateISO <= b.endDate
+        ) || null
+      );
+    }
+
+    function findOverlappingBookings(unitId, startISO, endISO) {
+      if (!startISO || !endISO || endISO < startISO) return [];
+      return state.bookings.filter(
+        (b) => b.unitId === unitId && startISO <= b.endDate && endISO >= b.startDate
+      );
+    }
+
+    // =========================================================================
+    // 5. COMPACT ROUNDED SIDE-PROFILE SVG TRUCK ILLUSTRATIONS
+    // =========================================================================
+    function renderTruckSVG(unit) {
+      const isDouble = unit.cabType === "double";
+      const isMamut = unit.cabType === "mamut";
+
+      // Compact rounded cab-over profile on the right (two-row cab only on Unidad #4)
+      // viewBox 0 0 320 112 with front wheel at cx=236 and rear wheel at cx=82 on groundY=93
+      const cabWidth = isDouble ? 78 : 56;
+      const cabX = isDouble ? 174 : 196;
+      const cabRight = cabX + cabWidth; // 252
+      const cabTopY = isMamut ? 29 : 31;
+
+      // Ground baseline at groundY = 93 with wheelRadius = 13 and wheelCenterY = 80
+      const groundY = 93;
+      const wheelRadius = 13;
+      const wheelCenterY = groundY - wheelRadius; // 80
+
+      // Flat dropside cargo bed on the left; no dark lower skirt/faldón underneath
+      const bedX = 48;
+      const bedWidth = cabX - bedX;
+      const bedRight = bedX + bedWidth;
+      const bedHeight = isMamut ? 18 : 15;
+      const bedTopY = 78 - bedHeight;
+      const bedBottomY = 78;
+
+      const rearWheelX = 82;
+      const frontWheelX = 236;
+
+      const winTop = cabTopY + 6;
+      const winBot = 58;
+
+      // Soft sky-blue tinted cab window(s) (#dff2ff) with crisp dark outline (#182032) & glass reflections
+      const cabWindowsSVG = isDouble
+        ? `
+          <path d="M ${cabX + 7} ${winTop + 5} Q ${cabX + 7} ${winTop} ${cabX + 13} ${winTop} L ${cabX + 35} ${winTop} L ${cabX + 35} ${winBot} L ${cabX + 7} ${winBot} Z" fill="#dff2ff" stroke="#182032" stroke-width=        <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.87 11.87 0 005.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 012.9 7c0 5.45-4.44 9.89-9.88 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-
